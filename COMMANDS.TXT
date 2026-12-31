@@ -1,0 +1,24 @@
+Quadro 2000 (10DE:0DD8) FreeDOS Flash Cheat Sheet
+==================================================
+Keep your monitor plugged into your 2nd (working) GPU!
+
+1. Check which index N is the Quadro 2000 (10DE,0DD8):
+     nvflash --list
+
+2. Check your EEPROM is 128 KB (e.g. MX25L1005 1024Kx1S):
+     nvflash --index=N --check
+
+3. Save your stock backup (do this before flashing anything!):
+     nvflash --index=N --save Q2000ORG.ROM
+
+4. After patching in Windows and copying Q2000_17.ROM back to USB:
+     nvflash --list
+     nvflash --version Q2000_17.ROM
+     nvflash --index=N --check
+
+5. Flash 0x10017 GOP ROM (only if step 4 looked clean):
+     nvflash --index=N Q2000_17.ROM
+     nvflash --index=N --verify Q2000_17.ROM
+
+To revert to stock anytime (do NOT reboot if flash errors):
+     nvflash --index=N Q2000ORG.ROM
